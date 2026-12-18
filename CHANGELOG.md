@@ -3,6 +3,10 @@
 Each version needs a `## <version>` section: `mygo build` puts it in the
 update manifests, and the update window shows it as the release notes.
 
+## 0.3.1
+
+- The history list returns to the top when the panel opens.
+
 ## 0.3.0
 
 - New Okiba Clip logo: a clipboard with a plum clip, as the app icon, the
