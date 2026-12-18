@@ -490,8 +490,15 @@ func (a *app) show(o origin) {
 	a.rememberTarget()
 	a.syntaxOpen = false
 	a.requery()
+	a.listToTop()
 	a.search.Focus()
 	a.panel.Show()
+}
+
+// listToTop returns the history list to its first row, as a fresh open shows
+// it, rather than where it was left scrolled.
+func (a *app) listToTop() {
+	a.list.ScrollTo(0, ui.Start)
 }
 
 func (a *app) placePanel(o origin) {

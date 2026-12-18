@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
 	"slices"
@@ -935,5 +936,23 @@ func TestHistoryCorruptOffersResetOnce(t *testing.T) {
 	f.a.historyCorrupt(cause)
 	if asked != 1 || restarts != 1 || !f.a.resetHistory {
 		t.Errorf("asked %d times, restarted %d times, resetHistory %v; want 1, 1, true", asked, restarts, f.a.resetHistory)
+	}
+}
+
+func TestPanelListReturnsToTop(t *testing.T) {
+	items := make([]string, 40)
+	for i := range items {
+		items[i] = fmt.Sprintf("item %02d", i)
+	}
+	f := newPanelFixture(t, items...)
+	f.a.list.ScrollTo(20, ui.Start)
+	f.tt.Frame()
+	if first, _ := f.a.list.Visible(); first == 0 {
+		t.Fatal("list did not scroll before reopening")
+	}
+	f.a.listToTop()
+	f.tt.Frame()
+	if first, _ := f.a.list.Visible(); first != 0 {
+		t.Errorf("list reopened at row %d; want the top", first)
 	}
 }
